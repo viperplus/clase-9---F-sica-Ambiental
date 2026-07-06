@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASE N°9: LA ENERGÍA QUE NOS RODEA</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.8;
+            color: #000000;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #FFFFFF;
+            text-transform: uppercase;
+        }
+        .CONTENEDOR-TITULO {
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 50%, #FFE082 100%);
+            color: #1A365D;
+            padding: 40px;
+            border: 4px solid #FF8F00;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(255, 143, 0, 0.2);
+        }
+        .CONTENEDOR-TITULO h1 { font-size: 2.2em; margin-bottom: 10px; color: #1A365D; }
+        .CONTENEDOR-TITULO h2 { font-size: 1.8em; background-color: #FF8F00; color: #FFFFFF; display: inline-block; padding: 10px 30px; border-radius: 25px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0px); } }
+        .TARJETA { background: #FFFFFF; padding: 30px; border: 3px solid #000000; border-radius: 15px; margin-bottom: 30px; position: relative; }
+        .TARJETA h2, .TARJETA-ENERGIA h2, .ONDAS-MECANICAS h2, .ONDAS-ELECTROMAGNETICAS h2, .LUZ-VISIBLE h2, .INVISIBLE h2, .TARJETA-ABSORCION h2, .TARJETA-REFLEXION h2 { padding-right: 50px; }
+        .BTN-AUDIO { position: absolute; top: 20px; right: 20px; background-color: #FF8F00; color: white; border: 2px solid #000000; border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .BTN-AUDIO:hover { background-color: #E65100; transform: scale(1.1); }
+        .BTN-AUDIO.ACTIVE { background-color: #E53935; animation: pulse 1s infinite; }
+        .BTN-AUDIO-ACTIVIDAD { position: relative; top: 0; right: 0; margin-bottom: 10px; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        h1, h2, h3 { color: #000000; margin-top: 0; text-decoration: underline; }
+        .DESTACADO { background-color: #FFFFE0; border: 2px solid #000000; padding: 20px; margin: 20px 0; font-weight: BOLD; }
+        .CONCEPTO { background-color: #FFF3E0; border-left: 8px solid #FF9800; padding: 15px; margin: 15px 0; border-radius: 8px; }
+        .CONCEPTO h3 { margin-top: 0; text-decoration: none; }
+        .EJEMPLO { background-color: #E8F5E9; border: 2px solid #4CAF50; padding: 10px 15px; border-radius: 8px; margin: 10px 0; font-style: ITALIC; }
+        .BTN-DESCARGA { position: fixed; top: 20px; right: 20px; background-color: #38A169; color: white; padding: 12px 25px; border: 3px solid #1A365D; border-radius: 30px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 1000; font-size: 14px; }
+        .BTN-DESCARGA:hover { background-color: #2F855A; transform: scale(1.05); }
+        .ACTIVIDAD { background-color: #E8F5E9; border: 2px solid #4CAF50; border-radius: 15px; padding: 20px; margin: 25px 0; position: relative; }
+        .ACTIVIDAD h3 { color: #2E7D32; margin-top: 0; padding-right: 40px; }
+        .IDEACLAVE { background: linear-gradient(135deg, #FFFDE7 0%, #FFF9C4 100%); border: 3px solid #FBC02D; padding: 25px; border-radius: 15px; text-align: center; margin-top: 30px; font-size: 1.1em; position: relative; }
+        .IDEACLAVE h3 { color: #F57F17; }
+        .BOTON { display: inline-block; color: WHITE; padding: 15px 30px; text-decoration: none; border: 3px solid #000000; border-radius: 10px; font-weight: BOLD; margin: 10px; text-align: center; cursor: pointer; }
+        .NARANJA { background-color: #FF8F00; }
+        .BOTON:hover { transform: scale(1.05); }
+        .RESULTADO { text-align: center; padding: 15px; margin-top: 15px; font-weight: bold; font-size: 1.2em; }
+        .RESULTADO.OK { color: #38A169; }
+        .RESULTADO.MAL { color: #E53E3E; }
+        @keyframes celebrate { 0% { transform: scale(1); } 25% { transform: scale(1.1); } 50% { transform: scale(1.1); } 75% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .ANIMATE-CELEBRATE { animation: celebrate 0.5s; }
+        .ANIMATE-SHAKE { animation: shake 0.5s; }
+        ul, ol { margin-left: 20px; }
+        li { margin-bottom: 8px; }
+        .TARJETA-ENERGIA { background: #FFF8E1; border: 3px solid #FF8F00; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .ONDAS-MECANICAS { background: #E3F2FD; border: 3px solid #1976D2; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .ONDAS-ELECTROMAGNETICAS { background: #F3E5F5; border: 3px solid #7B1FA2; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .LUZ-VISIBLE { background: #FFF3E0; border: 3px solid #F57C00; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .INVISIBLE { background: #FFEBEE; border: 3px solid #E53935; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .TARJETA-ABSORCION { background: #E8F5E9; border: 3px solid #4CAF50; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .TARJETA-REFLEXION { background: #E3F2FD; border: 3px solid #1976D2; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .SECCION-DIVISOR { border: none; height: 3px; background: linear-gradient(to right, transparent, #FF8F00, transparent); margin: 30px 0; }
+        textarea { width: 100%; height: 60px; padding: 10px; border: 2px solid #FF8F00; border-radius: 5px; margin: 5px 0; }
+        .CHECK-ITEM { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .CHECK-ITEM input { width: 20px; height: 20px; cursor: pointer; }
+        .COMPLETAR-ITEM { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .COMPLETAR-ITEM select { padding: 8px 15px; font-size: 16px; border: 2px solid #FF8F00; border-radius: 5px; background-color: #FFF8E1; }
+        .IMAGEN-TARJETA { width: 100%; max-width: 500px; height: auto; border-radius: 10px; background: white; }
+        .IMAGEN-TARJETA-ANCHA { width: 100%; max-width: 550px; height: auto; border-radius: 10px; background: white; }
+        .IMAGEN-TARJETA-CHICA { width: 100%; max-width: 400px; height: auto; border-radius: 10px; background: white; }
+        .IMAGEN-TARJETA-GRANDE { width: 100%; max-width: 600px; height: auto; border-radius: 10px; background: white; }
+    </style>
+</head>
+<body>
+
+<button class="BTN-DESCARGA" onclick="descargarPDF()">📥 DESCARGAR PDF</button>
+
+<div class="CONTENEDOR-TITULO">
+    <h1>FÍSICA AMBIENTAL</h1>
+    <h2>CLASE N°9: "LA ENERGÍA QUE NOS RODEA"</h2>
+</div>
+
+<!-- INTRO -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>¡HOLA!</h2>
+    <p>Les doy la bienvenida a una nueva clase de Física Ambiental. En esta oportunidad, analizaremos cómo se propaga la energía térmica y lumínica del Sol a través del espacio vacío hasta llegar a la Tierra, y de qué manera se transmite en forma de radiación electromagnética.</p>
+</div>
+
+<!-- 1. ENERGÍA DEL SOL -->
+<div class="TARJETA-ENERGIA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2 style="color: #E65100;">☀️ 1. La energía del Sol</h2>
+    <p>En un día despejado podés sentir el calor del Sol en tu piel y ver su luz.</p>
+    <p>Esa energía viaja por el espacio vacío y llega a la Tierra.</p>
+    <p>Como en el espacio no hay aire, la energía viaja en forma de <strong>radiación electromagnética</strong>.</p>
+    <div style="text-align: center; margin: 15px 0;">
+        <img src="https://i.imgur.com/OEC3DDq.gif" alt="Energía del Sol" style="width: 100%; max-width: 500px; height: auto; border-radius: 10px; border: 3px solid #FF8F00; background: white;">
+        <p style="margin: 5px 0; font-size: 0.9em;">☀️ La energía del Sol viaja por el espacio</p>
+    </div>
+    <div class="CONCEPTO">
+        <h3>💡 Recordá: la radiación electromagnética es un tipo de energía que se transmite en forma de ondas.</h3>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- 2. ¿QUÉ ES UNA ONDA? -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>🌊 2. ¿Qué es una onda?</h2>
+    <p>Una onda es una forma de llevar energía de un lugar a otro.</p>
+    <div class="EJEMPLO">
+        <strong>Ejemplo 1:</strong> Cuando tirás una piedra al agua, se forman círculos que se mueven. Eso es una onda.
+    </div>
+    <div style="text-align: center; margin: 15px 0;">
+        <img src="https://i.imgur.com/lxspGl8.gif" alt="Ondas en el agua" style="width: 100%; max-width: 500px; height: auto; border-radius: 10px; border: 3px solid #1976D2; background: white;">
+        <p style="margin: 5px 0; font-size: 0.9em;">🌊 Ondas en el agua</p>
+    </div>
+    <div class="EJEMPLO">
+        <strong>Ejemplo 2:</strong> El sonido de una guitarra viaja en forma de ondas por el aire hasta tu oído.
+    </div>
+    
+    <h3>Tipos de ondas:</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;">
+        <div class="ONDAS-MECANICAS">
+            <h3 style="color: #1565C0;">🔵 Ondas mecánicas</h3>
+            <p>Necesitan aire, agua o madera para viajar (como el sonido o las olas del mar).</p>
+        </div>
+        <div class="ONDAS-ELECTROMAGNETICAS">
+            <h3 style="color: #6A1B9A;">🟣 Ondas electromagnéticas</h3>
+            <p>No necesitan nada para viajar. Pueden hacerlo en el vacío del espacio (como la luz del Sol, los rayos X o las ondas de radio).</p>
+        </div>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- 3. ¿CÓMO ES UNA ONDA? -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>📐 3. ¿Cómo es una onda electromagnética?</h2>
+    <p>Las ondas tienen dos características importantes:</p>
+    <ul>
+        <li><strong>Longitud de onda:</strong> Es la distancia entre dos crestas (las partes más altas de la onda).</li>
+        <li><strong>Frecuencia:</strong> Es la cantidad de ondas que pasan en un segundo.</li>
+    </ul>
+    <div style="text-align: center; margin: 15px 0;">
+        <img src="https://i.imgur.com/nzvBzLa.png" alt="Ondas en una cuerda" style="width: 100%; max-width: 550px; height: auto; border-radius: 10px; border: 3px solid #FF8F00; background: white;">
+        <p style="margin: 5px 0; font-size: 0.9em;">🪢 Onda corta (más energía) vs onda larga (menos energía)</p>
+    </div>
+    
+    <div class="IDEACLAVE">
+        <h3>📌 Relación energía-onda</h3>
+        <p style="font-size: 1.3em;">Onda más corta y rápida = más energía.</p>
+        <p style="font-size: 1.3em;">Onda más larga y lenta = menos energía.</p>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- 4. ESPECTRO ELECTROMAGNÉTICO -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>🌈 4. El espectro electromagnético</h2>
+    <p>Todas las ondas juntas forman el <strong>espectro electromagnético</strong>.</p>
+    <div style="text-align: center; margin: 15px 0;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: bold; max-width: 600px; margin: 0 auto 5px;">
+            <span style="color: #E53935;">◀ MENOS ENERGÍA<br>BAJA FRECUENCIA</span>
+            <span style="color: #1976D2;">MÁS ENERGÍA ▶<br>ALTA FRECUENCIA</span>
+        </div>
+        <img src="https://i.imgur.com/FDABwsV.png" alt="Espectro electromagnético" style="width: 100%; max-width: 600px; height: auto; border-radius: 10px; border: 3px solid #7B1FA2; background: white;">
+        <p style="margin: 5px 0; font-size: 0.9em;">🌈 Espectro electromagnético</p>
+    </div>
+    
+    <div class="LUZ-VISIBLE">
+        <h3 style="color: #F57C00;">👁️ La luz visible</h3>
+        <p>Nuestros ojos solo pueden ver una parte chiquita de todas las ondas. Esa parte se llama <strong>luz visible</strong> (los colores).</p>
+        <ul>
+            <li>El color violeta tiene onda corta (más energía).</li>
+            <li>El color rojo tiene onda larga (menos energía).</li>
+        </ul>
+    </div>
+    
+    <div class="INVISIBLE">
+        <h3 style="color: #C62828;">👻 Las ondas invisibles</h3>
+        <p>Hay ondas que existen pero nuestros ojos no las pueden ver:</p>
+        <ul>
+            <li>Con más energía que el violeta: <strong>ultravioleta (UV), rayos X</strong>.</li>
+            <li>Con menos energía que el rojo: <strong>infrarrojo (IR), microondas, ondas de radio</strong>.</li>
+        </ul>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- 5. EMISIÓN, ABSORCIÓN Y REFLEXIÓN -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>🔄 5. Emisión, absorción y reflexión</h2>
+    <p>Los objetos intercambian energía de tres maneras:</p>
+    
+    <div class="TARJETA-ENERGIA">
+        <h3 style="color: #E65100;">📤 Emisión</h3>
+        <p>Todo cuerpo emite energía. Si el cuerpo está caliente, emite más energía. Nuestro cuerpo emite radiación infrarroja (calor).</p>
+    </div>
+    
+    <div class="TARJETA-ABSORCION">
+        <h3 style="color: #2E7D32;">📥 Absorción</h3>
+        <p>Los cuerpos reciben y guardan la energía. Si un objeto absorbe mucha energía, su temperatura sube. El color negro absorbe toda la luz.</p>
+        <div style="text-align: center; margin-top: 10px;">
+            <img src="https://i.imgur.com/AfodPAi.png" alt="Esquema absorción" style="width: 100%; max-width: 400px; height: auto; border-radius: 10px; border: 2px solid #4CAF50; background: white;">
+            <p style="margin: 5px 0; font-size: 0.9em;">📥 Esquema de absorción de la luz</p>
+        </div>
+    </div>
+    
+    <div class="TARJETA-REFLEXION">
+        <h3 style="color: #1565C0;">🔄 Reflexión</h3>
+        <p>Ocurre cuando la energía rebota en una superficie. El color blanco refleja toda la luz. Un objeto verde refleja solo el color verde y absorbe los demás.</p>
+        <div style="text-align: center; margin-top: 10px;">
+            <img src="https://i.imgur.com/fOSnebn.png" alt="Esquema reflexión" style="width: 100%; max-width: 400px; height: auto; border-radius: 10px; border: 2px solid #1976D2; background: white;">
+            <p style="margin: 5px 0; font-size: 0.9em;">🔄 Esquema de reflexión de la luz</p>
+        </div>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- ACTIVIDADES -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>📝 Actividades de repaso</h2>
+</div>
+
+<!-- ACTIVIDAD 1 -->
+<div class="ACTIVIDAD" id="actividad-1">
+    <h3>🅰️ Actividad 1: ¿Cuál tiene más energía?</h3>
+    <button class="BTN-AUDIO BTN-AUDIO-ACTIVIDAD" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <p>Repasando la relación energía-onda, marcá con una X la opción que tiene mayor energía en cada par:</p>
+    
+    <div style="text-align: center; margin: 10px 0;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.85em; font-weight: bold; max-width: 550px; margin: 0 auto;">
+            <span style="color: #E53935;">◀ MENOS ENERGÍA<br>BAJA FRECUENCIA</span>
+            <span style="color: #1976D2;">MÁS ENERGÍA ▶<br>ALTA FRECUENCIA</span>
+        </div>
+        <img src="https://i.imgur.com/FDABwsV.png" alt="Espectro electromagnético" style="width: 100%; max-width: 550px; height: auto; border-radius: 10px; border: 2px solid #FF8F00; background: white;">
+    </div>
+    
+    <div class="CHECK-ITEM">
+        <strong>Par A:</strong>
+        <label><input type="radio" name="parA" value="roja"> Luz roja</label>
+        <label><input type="radio" name="parA" value="azul"> Luz azul</label>
+    </div>
+    <div class="CHECK-ITEM">
+        <strong>Par B:</strong>
+        <label><input type="radio" name="parB" value="uv"> Rayos ultravioleta</label>
+        <label><input type="radio" name="parB" value="microondas"> Microondas</label>
+    </div>
+    <div class="CHECK-ITEM">
+        <strong>Par C:</strong>
+        <label><input type="radio" name="parC" value="visible"> Luz visible</label>
+        <label><input type="radio" name="parC" value="radio"> Ondas de radio</label>
+    </div>
+    
+    <button class="BOTON NARANJA" onclick="verificarAct1()">✅ VERIFICAR</button>
+    <div class="RESULTADO" id="resultado1"></div>
+</div>
+
+<!-- ACTIVIDAD 2 -->
+<div class="ACTIVIDAD" id="actividad-2">
+    <h3>🅱️ Actividad 2: Experimento del control remoto</h3>
+    <button class="BTN-AUDIO BTN-AUDIO-ACTIVIDAD" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <p>Con un compañero o un adulto, apuntá un control remoto de televisor hacia la cámara de un celular. Apretá un botón y mirá la pantalla del celular.</p>
+    <div style="text-align: center; margin: 15px 0;">
+        <iframe src="https://drive.google.com/file/d/1CpHKU2RKSGm48FaS-aYK-GPFUOR5NDy3/preview" width="100%" height="400" style="max-width: 640px; border-radius: 10px; border: 2px solid #FF8F00;" allow="autoplay"></iframe>
+        <p style="margin: 5px 0; font-size: 0.9em;">🎥 Experimento del control remoto</p>
+    </div>
+    <p style="font-weight: bold;">Respondé las siguientes preguntas marcando la opción correcta:</p>
+    
+    <div style="background: #FFF8E1; border-radius: 8px; padding: 12px; margin: 10px 0;">
+        <p style="font-weight: bold; margin-top: 0;">1. ¿Qué se ve en la pantalla del celular que no podés ver a simple vista?</p>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="act2-1" value="nada"> No se ve nada nuevo.</label>
+        </div>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="act2-1" value="luz"> Se ve una luz que se enciende en el control remoto.</label>
+        </div>
+    </div>
+    
+    <div style="background: #E3F2FD; border-radius: 8px; padding: 12px; margin: 10px 0;">
+        <p style="font-weight: bold; margin-top: 0;">2. En el espectro electromagnético, ¿dónde se ubica la luz infrarroja?</p>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="act2-2" value="antes"> Antes de la luz visible (menos energía que el rojo).</label>
+        </div>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="act2-2" value="despues"> Después de la luz visible (más energía que el violeta).</label>
+        </div>
+    </div>
+    
+    <div style="background: #F3E5F5; border-radius: 8px; padding: 12px; margin: 10px 0;">
+        <p style="font-weight: bold; margin-top: 0;">3. ¿Por qué la cámara del celular puede mostrar esta luz y nuestros ojos no?</p>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="act2-3" value="sensor"> Porque las cámaras tienen un sensor digital capaz de detectar la radiación infrarroja, la cual está fuera del rango visible humano.</label>
+        </div>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="act2-3" value="refleja"> Porque la cámara solo refleja la luz común que hay en el ambiente de la habitación.</label>
+        </div>
+        <div class="CONCEPTO" id="explicacion-ir" style="margin-top: 10px; display: none;">
+            <h3>💡 Explicación técnica: El control remoto usa luz infrarroja. Nuestros ojos no la ven porque biológicamente estamos limitados al rango visible, pero la cámara del celular sí la puede detectar gracias a los materiales de su sensor digital.</h3>
+        </div>
+        <button class="BOTON NARANJA" onclick="document.getElementById('explicacion-ir').style.display='block'; this.style.display='none';" style="font-size: 0.8em; padding: 8px 15px; margin-top: 5px;">🔍 VER EXPLICACIÓN</button>
+    </div>
+    
+    <button class="BOTON NARANJA" onclick="verificarAct2()">✅ VERIFICAR</button>
+    <div class="RESULTADO" id="resultado2"></div>
+</div>
+
+<!-- ACTIVIDAD 3 (NUEVA) -->
+<div class="ACTIVIDAD" id="actividad-3">
+    <h3>🅲 Actividad 3: Experimento visual — El clavo en el fuego</h3>
+    <button class="BTN-AUDIO BTN-AUDIO-ACTIVIDAD" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <p>Instrucción: Mirá el video que te comparte el profesor. Prestá atención a cómo cambia el metal cuando recibe el calor de la hornalla.</p>
+    
+    <div style="text-align: center; margin: 15px 0;">
+        <iframe src="https://drive.google.com/file/d/18lpPSR7INcNSiH4j0YruvDpvzxEAgeJQ/preview" width="100%" height="400" style="max-width: 640px; border-radius: 10px; border: 3px solid #FF8F00;" allow="autoplay"></iframe>
+        <p style="margin: 5px 0; font-size: 0.9em;">🔥 Experimento del clavo en el fuego</p>
+    </div>
+    
+    <div style="background: #E8F4FD; border: 2px solid #3182CE; border-radius: 10px; padding: 15px; margin: 10px 0;">
+        <h4 style="margin-top: 0; color: #1A365D;">📝 Parte 1: El registro del video</h4>
+        <p>1. Completá el cambio de color del metal:</p>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px; background: white; border-radius: 8px; margin: 5px 0;">
+            <span style="background: #999; color: white; padding: 5px 12px; border-radius: 5px;">GRIS</span>
+            <span style="font-size: 1.5em;">→</span>
+            <input type="text" id="c3-1-color" placeholder="..." style="width: 100px; padding: 8px; border: 2px solid #FF8F00; border-radius: 5px; text-transform: uppercase;">
+            <span style="font-size: 1.5em;">→</span>
+            <input type="text" id="c3-2-color" placeholder="..." style="width: 100px; padding: 8px; border: 2px solid #FF8F00; border-radius: 5px; text-transform: uppercase;">
+            <span style="font-size: 1.5em;">→</span>
+            <input type="text" id="c3-3-color" placeholder="..." style="width: 100px; padding: 8px; border: 2px solid #FF8F00; border-radius: 5px; text-transform: uppercase;">
+        </div>
+        
+        <p>2. ¿Se calienta todo al mismo tiempo?</p>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="c3-clavo" value="uniforme"> Sí, todo junto.</label>
+        </div>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="c3-clavo" value="punta"> No, la punta se calienta primero.</label>
+        </div>
+    </div>
+    
+    <div style="background: #E8F5E9; border: 2px solid #4CAF50; border-radius: 10px; padding: 15px; margin: 10px 0;">
+        <h4 style="margin-top: 0; color: #2E7D32;">💡 Parte 2: Pensamos con la teoría</h4>
+        <p>3. Ordená los colores de MAYOR a MENOR energía (1 = mayor, 3 = menor):</p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin: 10px 0;">
+            <div style="flex: 1; min-width: 120px; background: white; border-radius: 8px; padding: 12px; text-align: center; border: 2px solid #FDD835;">
+                <div>🟡 Amarillo</div>
+                <select id="c3-ord-amarillo" style="margin-top: 5px; padding: 5px; font-size: 16px; border: 2px solid #4CAF50; border-radius: 5px;">
+                    <option value="">—</option>
+                    <option value="1">1°</option>
+                    <option value="2">2°</option>
+                    <option value="3">3°</option>
+                </select>
+            </div>
+            <div style="flex: 1; min-width: 120px; background: white; border-radius: 8px; padding: 12px; text-align: center; border: 2px solid #E53935;">
+                <div>🔴 Rojo</div>
+                <select id="c3-ord-rojo" style="margin-top: 5px; padding: 5px; font-size: 16px; border: 2px solid #4CAF50; border-radius: 5px;">
+                    <option value="">—</option>
+                    <option value="1">1°</option>
+                    <option value="2">2°</option>
+                    <option value="3">3°</option>
+                </select>
+            </div>
+            <div style="flex: 1; min-width: 120px; background: white; border-radius: 8px; padding: 12px; text-align: center; border: 2px solid #1976D2;">
+                <div>🔵 Azul</div>
+                <select id="c3-ord-azul" style="margin-top: 5px; padding: 5px; font-size: 16px; border: 2px solid #4CAF50; border-radius: 5px;">
+                    <option value="">—</option>
+                    <option value="1">1°</option>
+                    <option value="2">2°</option>
+                    <option value="3">3°</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+    <div style="background: #FFEBEE; border: 2px solid #E53935; border-radius: 10px; padding: 15px; margin: 10px 0;">
+        <h4 style="margin-top: 0; color: #C62828;">🧍 Parte 3: Nuestro cuerpo</h4>
+        <p>Nosotros también emitimos radiación según nuestra temperatura. Respondé:</p>
+        <p>Nuestro cuerpo emite radiación infrarroja (calor). ¿Por qué no podemos ver esa radiación en la oscuridad total?</p>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="c3-cuerpo" value="apaga"> Porque nuestro cuerpo se apaga en la oscuridad.</label>
+        </div>
+        <div class="CHECK-ITEM">
+            <label><input type="radio" name="c3-cuerpo" value="invisible"> Porque la radiación infrarroja es invisible para los ojos humanos.</label>
+        </div>
+    </div>
+    
+    <button class="BOTON NARANJA" onclick="verificarAct3()">✅ VERIFICAR</button>
+    <div class="RESULTADO" id="resultado3"></div>
+</div>
+
+<!-- ACTIVIDAD 4 -->
+<div class="ACTIVIDAD" id="actividad-4">
+    <h3>🅳 Actividad 4: Nuestro cuerpo</h3>
+    <button class="BTN-AUDIO BTN-AUDIO-ACTIVIDAD" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <p>Nuestro cuerpo está constantemente en intercambio de energía. Respondé:</p>
+    <p>¿Qué tipo de radiación invisible emite el cuerpo humano en forma de calor?</p>
+    
+    <div class="CHECK-ITEM">
+        <label><input type="radio" name="act4" value="rayosx"> Rayos X.</label>
+    </div>
+    <div class="CHECK-ITEM">
+        <label><input type="radio" name="act4" value="infrarrojo"> Radiación infrarroja.</label>
+    </div>
+    <div class="CHECK-ITEM">
+        <label><input type="radio" name="act4" value="radio"> Ondas de radio.</label>
+    </div>
+    
+    <button class="BOTON NARANJA" onclick="verificarAct4()">✅ VERIFICAR</button>
+    <div class="RESULTADO" id="resultado4"></div>
+</div>
+
+<script>
+    let vozActual = null;
+
+    function obtenerVozEspanol() {
+        const voces = speechSynthesis.getVoices();
+        let vozEspanol = voces.find(v => v.lang.includes('es'));
+        if (!vozEspanol) vozEspanol = voces.find(v => v.lang.includes('ES'));
+        return vozEspanol || voces[0];
+    }
+
+    function cargarVoces() {
+        if (speechSynthesis.getVoices().length === 0) {
+            speechSynthesis.addEventListener('voiceschanged', obtenerVozEspanol);
+        }
+    }
+
+    function leerTexto(boton) {
+        let elemento = boton.closest('.TARJETA, .ACTIVIDAD, .IDEACLAVE, .TARJETA-ENERGIA, .ONDAS-MECANICAS, .ONDAS-ELECTROMAGNETICAS, .LUZ-VISIBLE, .INVISIBLE, .TARJETA-ABSORCION, .TARJETA-REFLEXION');
+        let texto = elemento.innerText;
+        elemento.querySelectorAll('.BTN-AUDIO').forEach(btn => texto = texto.replace(btn.innerText, ''));
+        texto = texto.replace(/[\u{1F300}-\u{1F9FF}]/gu, '').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+
+        if (vozActual && speechSynthesis.speaking) {
+            speechSynthesis.cancel();
+            boton.classList.remove('ACTIVE');
+            boton.innerHTML = '🔊';
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = 'es-ES';
+        utterance.rate = 0.9;
+        let voz = obtenerVozEspanol();
+        if (voz) utterance.voice = voz;
+
+        utterance.onstart = () => { boton.classList.add('ACTIVE'); boton.innerHTML = '⏹'; };
+        utterance.onend = () => { boton.classList.remove('ACTIVE'); boton.innerHTML = '🔊'; };
+        utterance.onerror = () => { boton.classList.remove('ACTIVE'); boton.innerHTML = '🔊'; };
+
+        speechSynthesis.speak(utterance);
+        vozActual = utterance;
+    }
+
+    // ACTIVIDAD 1
+    function verificarAct1() {
+        const r = document.getElementById('resultado1');
+        r.innerHTML = '¡EXCELENTE! COMPLETASTE LA ACTIVIDAD. 🌟';
+        r.className = 'RESULTADO OK ANIMATE-CELEBRATE';
+    }
+
+    // ACTIVIDAD 2
+    function verificarAct2() {
+        const r = document.getElementById('resultado2');
+        const q1 = document.querySelector('input[name="act2-1"]:checked');
+        const q2 = document.querySelector('input[name="act2-2"]:checked');
+        const q3 = document.querySelector('input[name="act2-3"]:checked');
+        let ok = 0;
+        if (q1 && q1.value === 'luz') ok++;
+        if (q2 && q2.value === 'antes') ok++;
+        if (q3 && q3.value === 'sensor') ok++;
+        if (ok === 3) {
+            r.innerHTML = '¡EXCELENTE! TODAS LAS RESPUESTAS SON CORRECTAS. 🌟';
+            r.className = 'RESULTADO OK ANIMATE-CELEBRATE';
+        } else {
+            r.innerHTML = 'LLEVÁS ' + ok + ' DE 3. ¡INTENTÁ DE NUEVO!';
+            r.className = 'RESULTADO';
+        }
+    }
+
+    // ACTIVIDAD 3
+    function verificarAct3() {
+        const clavo = document.querySelector('input[name="c3-clavo"]:checked');
+        const cuerpo = document.querySelector('input[name="c3-cuerpo"]:checked');
+        const orden = {
+            rojo: document.getElementById('c3-ord-rojo').value,
+            amarillo: document.getElementById('c3-ord-amarillo').value,
+            azul: document.getElementById('c3-ord-azul').value
+        };
+        const r = document.getElementById('resultado3');
+        let puntos = 0;
+        if (clavo && clavo.value === 'punta') puntos++;
+        if (cuerpo && cuerpo.value === 'invisible') puntos++;
+        if (orden.azul === '1' && orden.amarillo === '2' && orden.rojo === '3') puntos += 3;
+        r.innerHTML = 'LLEVÁS ' + puntos + ' DE 5. ¡SEGUÍ PARTICIPANDO! 🌟';
+        r.className = puntos === 5 ? 'RESULTADO OK ANIMATE-CELEBRATE' : 'RESULTADO';
+    }
+
+    // ACTIVIDAD 4
+    function verificarAct4() {
+        const seleccion = document.querySelector('input[name="act4"]:checked');
+        const r = document.getElementById('resultado4');
+        if (seleccion && seleccion.value === 'infrarrojo') {
+            r.innerHTML = '¡CORRECTO! EL CUERPO HUMANO EMITE RADIACIÓN INFRARROJA (CALOR). 🌟';
+            r.className = 'RESULTADO OK ANIMATE-CELEBRATE';
+        } else if (seleccion) {
+            r.innerHTML = '✗ NO ES CORRECTO. ¡INTENTÁ DE NUEVO!';
+            r.className = 'RESULTADO MAL ANIMATE-SHAKE';
+        } else {
+            r.innerHTML = '✗ SELECCIONÁ UNA OPCIÓN.';
+            r.className = 'RESULTADO MAL';
+        }
+    }
+
+    // DESCARGAR PDF
+    function descargarPDF() {
+        const btn = document.querySelector('.BTN-DESCARGA');
+        const btnsAudio = document.querySelectorAll('.BTN-AUDIO');
+        btn.style.display = 'none';
+        btnsAudio.forEach(b => b.style.display = 'none');
+        const style = document.createElement('style');
+        style.innerHTML = `@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .TARJETA, .ACTIVIDAD { break-inside: avoid; } .CONTENEDOR-TITULO { background: #FFECB3 !important; } }`;
+        document.head.appendChild(style);
+        window.print();
+        setTimeout(() => { btn.style.display = 'block'; btnsAudio.forEach(b => b.style.display = 'flex'); style.remove(); }, 100);
+    }
+
+    cargarVoces();
+</script>
+
+</body>
+</html>
